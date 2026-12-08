@@ -206,7 +206,7 @@ export default function LayoffPlaybookPage() {
             <ResourceGrid items={waResources} />
             <h3 className="text-lg font-semibold text-foreground">Talk to me</h3>
             <p className="text-muted-foreground">I'm happy to help you think through your search, peer-edit your résumé or point you to resources. <a href={COFFEE_URL} {...ext} className="text-primary underline underline-offset-2">Book a coffee chat</a></p>
-            <p className="text-muted-foreground">Pretty Operational launches in January with a session for job seekers, where I'll go deeper on everything here. Sign-up details are coming soon; for now, see <a href={PRETTY_OP_URL} {...ext} className="text-primary underline underline-offset-2">prettyoperational.com</a>.</p>
+            <p className="text-muted-foreground">In 2027, I'll be hosting more sessions to help job seekers through Pretty Operational. <a href={PRETTY_OP_URL} {...ext} className="text-primary underline underline-offset-2">Save your spot</a>.</p>
             <p className="font-medium text-foreground">You never know where your next opportunity will come from. Keep showing up.</p>
             <p className="text-foreground">— <a href="https://www.linkedin.com/in/niktitus/" {...ext} className="font-semibold text-primary underline underline-offset-2">Nicole Titus</a></p>
           </section>

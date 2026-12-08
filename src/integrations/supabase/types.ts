@@ -29,6 +29,7 @@ export type Database = {
           stage: string
           token: string | null
         }
+        ComputedFields: never
         Insert: {
           commitment_id?: string | null
           created_at?: string
@@ -96,6 +97,7 @@ export type Database = {
           tags: string[]
           type: string
         }
+        ComputedFields: never
         Insert: {
           availability?: string[] | null
           coffee_count?: number | null
@@ -140,6 +142,7 @@ export type Database = {
           id: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -162,6 +165,7 @@ export type Database = {
           platform: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -195,6 +199,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days_left?: number
@@ -230,6 +235,7 @@ export type Database = {
           total_subscribers: number
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           errors?: Json | null
           id?: string
@@ -260,6 +266,7 @@ export type Database = {
           source_type: string | null
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string | null
           created_at?: string
@@ -293,6 +300,7 @@ export type Database = {
           last_name: string
           linkedin: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -326,6 +334,7 @@ export type Database = {
           role: string
           wish_more: string | null
         }
+        ComputedFields: never
         Insert: {
           attend_again: boolean
           contact_email?: string | null
@@ -376,6 +385,7 @@ export type Database = {
           top_offer: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attended?: number | null
           connections_made?: number | null
@@ -434,6 +444,7 @@ export type Database = {
           platform: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -479,6 +490,7 @@ export type Database = {
           type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string[] | null
           city?: string | null
@@ -537,6 +549,7 @@ export type Database = {
           question: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -570,6 +583,7 @@ export type Database = {
           time_of_day: string
           weather_factor: string
         }
+        ComputedFields: never
         Insert: {
           competing_events?: number
           created_at?: string
@@ -611,6 +625,7 @@ export type Database = {
           organization_id: string
           person_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -666,6 +681,7 @@ export type Database = {
           submitter_name: string | null
           work_model: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           application_url: string
@@ -740,6 +756,7 @@ export type Database = {
           time_to_roi: Database["public"]["Enums"]["time_to_roi"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           course_name: string
           course_url: string
@@ -753,7 +770,7 @@ export type Database = {
           instructor_name: string
           is_approved?: boolean | null
           is_founder_recommended?: boolean | null
-          is_free?: boolean | null
+          is_free?: never
           price_amount?: number | null
           price_type?: Database["public"]["Enums"]["price_type"]
           skill_category?: Database["public"]["Enums"]["skill_category"]
@@ -774,7 +791,7 @@ export type Database = {
           instructor_name?: string
           is_approved?: boolean | null
           is_founder_recommended?: boolean | null
-          is_free?: boolean | null
+          is_free?: never
           price_amount?: number | null
           price_type?: Database["public"]["Enums"]["price_type"]
           skill_category?: Database["public"]["Enums"]["skill_category"]
@@ -807,6 +824,7 @@ export type Database = {
           time_commitment: string | null
           time_to_roi: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           course_name: string
@@ -860,6 +878,7 @@ export type Database = {
           match_id: string
           person_id: string
         }
+        ComputedFields: never
         Insert: {
           commitment_id?: string | null
           id?: string
@@ -907,6 +926,7 @@ export type Database = {
           shared_tags: string[]
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -942,6 +962,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -987,6 +1008,7 @@ export type Database = {
           url: string
           who_they_help: string
         }
+        ComputedFields: never
         Insert: {
           action_today: string
           contact_info?: string | null
@@ -1040,6 +1062,7 @@ export type Database = {
           subject: string
           to_email: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           checkin_id?: string | null
@@ -1110,6 +1133,7 @@ export type Database = {
           show_badge_card: boolean
           stage: string | null
         }
+        ComputedFields: never
         Insert: {
           badge_tags?: string[] | null
           company?: string | null
@@ -1156,6 +1180,7 @@ export type Database = {
           theme: string
           upvotes: number
         }
+        ComputedFields: never
         Insert: {
           event_id?: string | null
           id?: string
@@ -1196,6 +1221,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -1234,6 +1260,7 @@ export type Database = {
           total_events_tracked: number
           total_rsvps: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_show_rate: number
           busiest_week?: string | null
@@ -1271,6 +1298,7 @@ export type Database = {
           name: string
           organization: string | null
         }
+        ComputedFields: never
         Insert: {
           audience_type: string
           created_at?: string
@@ -1300,6 +1328,7 @@ export type Database = {
           updated_at: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1348,6 +1377,7 @@ export type Database = {
           updated_at: string
           work_model: Database["public"]["Enums"]["work_model"]
         }
+        ComputedFields: never
         Insert: {
           application_url: string
           company_address?: string | null
@@ -1410,6 +1440,7 @@ export type Database = {
           track_name: string
           week_of: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_ids?: string[]
@@ -1437,6 +1468,7 @@ export type Database = {
           message: string | null
           paused: boolean
         }
+        ComputedFields: never
         Insert: {
           http_status?: number | null
           id?: string
@@ -1466,6 +1498,7 @@ export type Database = {
           text: string
           themes: string[]
         }
+        ComputedFields: never
         Insert: {
           arena?: string | null
           city?: string | null
@@ -1505,6 +1538,7 @@ export type Database = {
           person_id: string | null
           redeemed: boolean
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1548,6 +1582,7 @@ export type Database = {
           voucher_contact: string
           voucher_name: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string | null
           created_at?: string
@@ -1587,6 +1622,7 @@ export type Database = {
           note: string | null
           stage: string
         }
+        ComputedFields: never
         Insert: {
           consent_shared?: boolean
           created_at?: string
@@ -1617,6 +1653,7 @@ export type Database = {
           month: string | null
           theme: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1632,7 +1669,7 @@ export type Database = {
         }[]
       }
       get_safe_void_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           count: number
           month: string

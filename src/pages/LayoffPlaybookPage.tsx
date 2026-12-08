@@ -105,7 +105,7 @@ export default function LayoffPlaybookPage() {
             <p className="text-lg font-semibold text-foreground">Getting a job takes a completely different skill set from doing the job.</p>
             <p className="text-muted-foreground">Losing a role is hard, especially heading into the holidays. But the people who come through it best treat it the way an operator treats any big project: they triage, build a system, set a rhythm and track what's working.</p>
             <p className="text-muted-foreground">This playbook pulls together what I've learned from my own time between roles and from hundreds of coffee chats with job seekers. Use what helps and ignore the rest.</p>
-            <p className="text-sm font-medium text-foreground">— Nik Titus</p>
+            <p className="text-sm font-medium text-foreground">— <a href="https://www.linkedin.com/in/niktitus/" {...ext} className="font-semibold text-primary underline underline-offset-2">Nicole Titus</a></p>
 
             <Collapsible open={tocOpen} onOpenChange={setTocOpen} className="lg:hidden rounded-lg border border-border">
               <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-sm font-medium">
@@ -208,7 +208,6 @@ export default function LayoffPlaybookPage() {
             <p className="text-muted-foreground">I'm happy to help you think through your search, peer-edit your résumé or point you to resources. <a href={COFFEE_URL} {...ext} className="text-primary underline underline-offset-2">Book a coffee chat</a></p>
             <p className="text-muted-foreground">In 2027, I'll be hosting more sessions to help job seekers through Pretty Operational. <a href={PRETTY_OP_URL} {...ext} className="text-primary underline underline-offset-2">Save your spot</a>.</p>
             <p className="font-medium text-foreground">You never know where your next opportunity will come from. Keep showing up.</p>
-            <p className="text-foreground">— <a href="https://www.linkedin.com/in/niktitus/" {...ext} className="font-semibold text-primary underline underline-offset-2">Nicole Titus</a></p>
           </section>
 
           <footer className="border-t border-border pt-6 text-xs text-muted-foreground">

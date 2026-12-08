@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { isWomenInTechEvent } from '@/lib/womenInTech';
 import { useState, useMemo } from 'react';
 import { isSameDay } from 'date-fns';
@@ -254,6 +255,15 @@ export default function Events() {
             All Future
           </button>
         </div>
+
+        <Link
+          to="/layoff-playbook"
+          className="block rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">Layoff Playbook</p>
+          <p className="mt-1 font-semibold text-foreground">How to Operationalize a Layoff</p>
+          <p className="mt-1 text-sm text-muted-foreground">Triage checklists, a daily rhythm and help resources for your next move. Read the playbook →</p>
+        </Link>
 
         <SuggestionDialog />
 

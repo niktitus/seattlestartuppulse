@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "run_id": "01a28087-ee4c-7896-b2e7-85ac3ec80b25",
+  "refreshed_at": "2026-12-16T20:28:20.202451404Z",
+  "nudged_at": "2026-12-16T20:09:20.066Z",
+  "period": "December 9 – December 16, 2026",
+  "window": {
+    "from": "2026-12-09",
+    "to": "2026-12-16",
+    "visits": 266
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "send-digest-from-own-domain",
+      "lane": "required",
+      "title": "Send the weekly digest from your own domain",
+      "status": "open",
+      "problem": "Subscribers can't receive the weekly event digest in their inbox",
+      "cause": "The digest goes out from the email service's test address, which only delivers to the account owner, so subscribers never get it.",
+      "kind": "change",
+      "target": {
+        "metric": "People who open the curated event digest each week",
+        "window_days": 14
+      },
+      "cta": "Send from your own domain",
+      "change": "Verify your own domain with the email service and send from it, so the digest reaches subscribers.",
+      "message": "The weekly digest is sent from the email service's test sender address, which only delivers to my own account, so subscribers don't get it. Please set up sending from my own custom domain (walk me through the DNS records I need to add) and switch the digest and every other app email to that address. This is step send-digest-from-own-domain in .lovable/north-star/next-steps.json.",
+      "context": "A custom domain already serves the app. Needs a verified sending domain in Resend (SPF/DKIM records at the domain's DNS) and the from address changed in every function that sends email. The digest footer links to the lovable.app address; point it at the custom domain too. 0 visits this week looked automated."
+    },
+    {
+      "id": "schedule-weekly-digest-send",
+      "lane": "required",
+      "title": "Send the digest automatically every Monday morning",
+      "status": "open",
+      "problem": "Subscribers can't count on a digest arriving each Monday",
+      "cause": "The likely cause is that nothing sends the digest on its own each week, though the signup promises it every Monday at 8 AM PT, so it only goes out when sent by hand.",
+      "kind": "feature",
+      "target": {
+        "metric": "People who open the curated event digest each week",
+        "window_days": 14
+      },
+      "cta": "Schedule the Monday digest",
+      "change": "Set the digest to go out each Monday at 8 AM Pacific, so subscribers get it when the signup says.",
+      "message": "My signup form promises the digest every Monday at 8 AM PT, but I can't find anything that sends it automatically. Please schedule the weekly digest to go out every Monday at 8 AM Pacific time, and check the send history to confirm it ran. This is step schedule-weekly-digest-send in .lovable/north-star/next-steps.json.",
+      "context": "The project's migrations schedule the events scrape (daily), deadlines scrape (Mondays) and news curation (Mondays and Fridays) with pg_cron, but no job calls the send-digest function, and the admin page has no send button. A job may exist outside the migrations: check the scheduled jobs first. 8 AM PT is 16:00 UTC in winter. Schedule it after the Monday scrapes so the week's events are in. The admin page has a digest send log to confirm sends."
+    },
+    {
+      "id": "move-digest-signup-up-home",
+      "lane": "drop-off",
+      "title": "Show the digest signup near the top of the home page",
+      "status": "open",
+      "why": "3 of 190 home page visits tapped anything in the digest signup form, and 1 tapped Subscribe.",
+      "problem": "Few home page visitors reach the digest signup",
+      "cause": "The signup sits at the very bottom, below the calendar and the whole events list, so most visitors leave before seeing it.",
+      "kind": "change",
+      "target": {
+        "metric": "People who open the curated event digest each week",
+        "window_days": 14
+      },
+      "cta": "Move the signup up",
+      "change": "Add a short email and role signup under the page heading, so visitors can subscribe on arrival.",
+      "message": "Only 3 of 190 home page visits this week tapped anything in the digest signup form, which sits at the very bottom below all the events. Please add a compact digest signup near the top of the home page, under the heading, and keep the one at the bottom too. This is step move-digest-signup-up-home in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened the digest signup form",
+      "context": "Week of 2026-12-09 to 2026-12-16: 190 visits opened the home page; 172 of 266 visits viewed only the home page. Taps in the bottom signup form came from 3 visits, Subscribe from 1; the exit pop-up (computers only) got taps from 2 visits. 160 of 266 visits were on phones, where the exit pop-up never shows. Tap counts are a floor. 0 visits looked automated. The signup component already has a compact mode."
+    },
+    {
+      "id": "add-digest-signup-to-playbook",
+      "lane": "polish",
+      "title": "Add the digest signup to the Layoff Playbook page",
+      "status": "open",
+      "why": "76 of 266 visits opened the Layoff Playbook, which offers no way to get the digest.",
+      "problem": "Layoff Playbook readers can't sign up for the weekly digest",
+      "cause": "The playbook page has no signup at all, so its readers have no way to get the weekly events.",
+      "kind": "change",
+      "target": {
+        "metric": "People who open the curated event digest each week",
+        "window_days": 14
+      },
+      "cta": "Add signup to the playbook",
+      "change": "Place the signup at the end of the playbook and once midway, so readers can get weekly events.",
+      "message": "76 of 266 visits this week opened the Layoff Playbook page, and most read only that page, but it has no digest signup. Please add the digest signup to the playbook page, at the end and once midway, pitched at people looking for their next move. This is step add-digest-signup-to-playbook in .lovable/north-star/next-steps.json.",
+      "context": "Week of 2026-12-09 to 2026-12-16: 76 visits opened /layoff-playbook (48 on phones); 71 visits viewed only that page. Every other content page already has the signup; this one does not. Reuse the existing signup component with a playbook-specific line. 0 visits looked automated."
+    },
+    {
+      "id": "lock-digest-send-to-schedule-and-admin",
+      "lane": "polish",
+      "title": "Let only the schedule and you send the digest",
+      "status": "open",
+      "problem": "Subscribers can be sent the digest by anyone, any number of times",
+      "cause": "Anyone who opens the app holds what it takes to set off a digest send to every subscriber, so repeated sends could flood inboxes.",
+      "kind": "change",
+      "cta": "Lock down digest sending",
+      "change": "Require the schedule's secret or your admin sign-in to send, so only you and Monday's run can.",
+      "message": "Please make sure only the weekly schedule and I, signed in as admin, can trigger the digest send, so nobody else can send it to all subscribers. This is step lock-digest-send-to-schedule-and-admin in .lovable/north-star/next-steps.json.",
+      "context": "The send-digest function treats any request carrying the app's public key as the scheduled run and skips its rate limit. The other scheduled functions already pass a separate cron secret header; check that secret instead. Do this together with or after scheduling the Monday send."
+    },
+    {
+      "id": "count-digest-opens",
+      "lane": "measurement",
+      "title": "Count how many people open each weekly digest",
+      "status": "open",
+      "problem": "You can't see how many people open each week's digest",
+      "cause": "The app records how many digests it sends but not who opens them.",
+      "kind": "instrumentation",
+      "target": {
+        "metric": "People who open the curated event digest each week",
+        "window_days": 14
+      },
+      "cta": "Count digest opens",
+      "change": "Record each subscriber's first open and show it in the admin digest log, so you see weekly opens.",
+      "message": "I want to see how many people open each week's digest. Please count each subscriber's first open of every digest and show the weekly open count next to each send in my admin digest log. This is step count-digest-opens in .lovable/north-star/next-steps.json.",
+      "context": "The north star's metric is people who open the digest each week; nothing counts opens today, and the send log holds only sends. Resend offers open tracking and a webhook for opened emails once a verified domain is used (step send-digest-from-own-domain). Count unique subscribers per send. Visits arriving from digest links can be tagged and counted with the user-app-events-instrumentation skill."
+    },
+    {
+      "id": "welcome-email-on-signup",
+      "lane": "polish",
+      "title": "Send a welcome email right after someone subscribes",
+      "status": "open",
+      "problem": "New subscribers can't get the confirmation the signup promises",
+      "cause": "After subscribing, people read \"Check your email for confirmation\", but no email is sent, so nothing arrives until a digest goes out.",
+      "kind": "feature",
+      "cta": "Send a welcome email",
+      "change": "Email new subscribers at once with this week's top events, so they get what the signup promised.",
+      "message": "After someone subscribes, my signup says \"Check your email for confirmation\" but no email is sent. Please send new subscribers a welcome email right away that includes this week's top events and when the next digest arrives. This is step welcome-email-on-signup in .lovable/north-star/next-steps.json.",
+      "context": "The signup saves the subscriber straight from the page and sends nothing; the success screen promises a confirmation email and the first digest on Monday at 8 AM PT. Reuse the digest's email layout for the role the subscriber picked. Needs the own-domain sender from step send-digest-from-own-domain to reach inboxes."
+    }
+  ]
+}
